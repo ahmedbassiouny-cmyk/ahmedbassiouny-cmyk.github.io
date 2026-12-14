@@ -84,7 +84,7 @@ html[lang=ar] h1 em#name{font-size:clamp(3rem,11vw,6rem);line-height:1.4}
 --gold:linear-gradient(105deg,#7a5a22 0%,#d8b56a 22%,#fff3c4 38%,#c79a45 55%,#8a6526 70%,#f1d692 86%,#7a5a22 100%)}
 body{font-weight:300}
 #sky{background:radial-gradient(circle at 50% 22%,#3a2a12aa,transparent 55%),radial-gradient(circle at 85% 80%,#1d1530cc,transparent 50%),radial-gradient(circle at 8% 70%,#0f2a22aa,transparent 45%),#07070a}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
 nav{background:#07070ad9;backdrop-filter:blur(12px);border-bottom:1px solid #d8b56a33}#logo{font-family:var(--d);color:var(--hot);letter-spacing:.08em}
 h1 [data-t=hi]{background-image:var(--gold);letter-spacing:.04em;font-weight:900;filter:drop-shadow(0 6px 18px #0009)}
 h1 em#name{border:1px solid #d8b56a88;letter-spacing:.02em;background:#07070a66}
@@ -217,7 +217,7 @@ body{background:transparent}
 .proj{background:rgba(14,13,16,.88)}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
-
+<canvas id="gl" aria-hidden="true"></canvas>
 <nav><div class="w"><b id="logo" dir="ltr"></b><div><a href="#about" data-t="about"></a><a href="#services" data-t="services"></a><a href="#work" data-t="work"></a><a href="#contact" data-t="contact"></a></div></div></nav>
 <header class="hero w">
 <h1><span data-t="hi"></span> <em id="name"></em><i class="tl" aria-hidden="true"></i></h1>
@@ -346,6 +346,52 @@ function draw(ms){g.clearRect(0,0,W,H);g.textAlign="center";g.textBaseline="midd
   else{g.font=`700 ${p.s+3}px Rubik,Arial,sans-serif`;g.fillStyle="#141116";g.fillText(p.t,p.x,p.y)}});g.globalAlpha=1;
  if(!still)requestAnimationFrame(draw)}
 size();draw(0);
-
+// مجسمات 3D وأدوات موشن
+function scene3d(){const T=window.THREE;if(!T)return;let r;try{r=new T.WebGLRenderer({canvas:$("gl"),alpha:true,antialias:true})}catch(e){return}
+ r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.outputEncoding=T.sRGBEncoding;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.z=20;
+ const ec=document.createElement("canvas");ec.width=512;ec.height=256;const c=ec.getContext("2d"),gr=c.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,"#fff6dc");gr.addColorStop(.3,"#8a7048");gr.addColorStop(.55,"#111014");gr.addColorStop(.8,"#6b5126");gr.addColorStop(1,"#0b0a0c");c.fillStyle=gr;c.fillRect(0,0,512,256);
+ c.fillStyle="#fff";[[40,30,70,70],[230,60,24,120],[380,20,100,40]].forEach(a=>c.fillRect(...a));
+ const tx=new T.CanvasTexture(ec);tx.mapping=T.EquirectangularReflectionMapping;tx.encoding=T.sRGBEncoding;const pm=new T.PMREMGenerator(r);sc.environment=pm.fromEquirectangular(tx).texture;
+ const mat=(col,ro)=>new T.MeshStandardMaterial({color:col,metalness:1,roughness:ro}),GO=mat(0xe2b962,.2),BK=mat(0x2a2830,.12),CH=mat(0xf2eadc,.08);
+ const mesh=(geo,m)=>new T.Mesh(geo,m),grp=(...k)=>{const o=new T.Group();o.add(...k);return o},at=(o,x,y,z=0)=>{o.position.set(x,y,z);return o};
+ const nib=new T.Shape();nib.moveTo(0,-1.4);nib.lineTo(.75,.1);nib.lineTo(.45,1);nib.lineTo(-.45,1);nib.lineTo(-.75,.1);nib.closePath();const hole=new T.Path();hole.absarc(0,.05,.17,0,7);nib.holes.push(hole);
+ const pen=grp(mesh(new T.ExtrudeGeometry(nib,{depth:.25,bevelThickness:.08,bevelSize:.08,bevelSegments:3}),GO),at(mesh(new T.BoxGeometry(1.05,.32,.5),BK),0,1.3,.12));
+ const cur=new T.CubicBezierCurve3(new T.Vector3(-2,-.8,0),new T.Vector3(-1,2,0),new T.Vector3(1,-2,0),new T.Vector3(2,.8,0));
+ const bez=grp(mesh(new T.TubeGeometry(cur,60,.07,10),GO));[cur.v0,cur.v3].forEach(v=>bez.add(at(mesh(new T.BoxGeometry(.32,.32,.32),CH),v.x,v.y)));
+ [cur.v1,cur.v2].forEach((v,i)=>{const e=i?cur.v3:cur.v0;bez.add(at(mesh(new T.SphereGeometry(.17,20,20),CH),v.x,v.y),mesh(new T.TubeGeometry(new T.LineCurve3(e,v),2,.025,6),CH))});
+ const giz=grp(mesh(new T.SphereGeometry(.28,24,24),CH));[[1,0,0,0xc0565a],[0,1,0,0x4f9c78],[0,0,1,0x5b76c4]].forEach(([x,y,z,col])=>{const a=grp(at(mesh(new T.CylinderGeometry(.07,.07,1.3,12),mat(col,.25)),0,.65),at(mesh(new T.ConeGeometry(.22,.5,20),mat(col,.25)),0,1.55));a.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(x,y,z));giz.add(a)});
+ const keys=grp(at(mesh(new T.OctahedronGeometry(.6),GO),-1.3,0),mesh(new T.OctahedronGeometry(.8),CH),at(mesh(new T.OctahedronGeometry(.6),GO),1.3,0));
+ const reel=grp(mesh(new T.TorusGeometry(1.2,.16,20,64),GO));for(let i=0;i<5;i++){const a=i*Math.PI*2/5;reel.add(at(mesh(new T.TorusGeometry(.3,.08,14,32),BK),Math.cos(a)*.65,Math.sin(a)*.65))}
+ const box=(w,h,d,m,x=0,y=0,z=0)=>at(mesh(new T.BoxGeometry(w,h,d),m),x,y,z);
+ const flat=col=>new T.MeshStandardMaterial({color:col,metalness:.5,roughness:.3});
+ // clapperboard
+ const lid=grp(box(2.4,.4,.25,BK));for(let i=0;i<5;i++){const x=box(.22,.42,.27,CH,-.95+i*.47);x.rotation.z=-.5;x.scale.y=.85;lid.add(x)}
+ lid.position.set(0,.85,0);lid.rotation.z=.16;const clap=grp(box(2.4,1.4,.22,BK,0,-.15),box(2,.07,.25,GO,0,.05),box(2,.07,.25,GO,0,-.4),lid);
+ // color wheel
+ const wheel=grp(mesh(new T.TorusGeometry(1.25,.07,12,64),GO));for(let i=0;i<12;i++){const c=new T.Color().setHSL(i/12,.65,.52);wheel.add(mesh(new T.RingGeometry(.5,1.15,8,1,i*Math.PI/6,Math.PI/6-.04),new T.MeshBasicMaterial({color:c,side:T.DoubleSide})))}
+ // timeline with layers and playhead
+ const tl=grp(box(3.2,1.9,.15,BK));[[-.7,.5,1.4,0xc99a45],[.2,.1,1.9,0x7c6ad6],[-.3,-.3,1.6,0x3f8f74],[.5,-.7,1.3,0xb76e79]].forEach(([x,y,w,c])=>tl.add(box(w,.24,.1,flat(c),x,y,.13)));tl.add(box(.05,2.1,.1,CH,.35,0,.22),at(mesh(new T.ConeGeometry(.15,.25,4),GO),.35,1.12,.22));tl.children[tl.children.length-1].rotation.z=Math.PI;
+ // graph editor with an ease curve
+ const ec2=new T.CubicBezierCurve3(new T.Vector3(-1.1,-.75,.15),new T.Vector3(.1,-.75,.15),new T.Vector3(-.1,.75,.15),new T.Vector3(1.1,.75,.15));
+ const graph=grp(box(2.8,2.1,.15,BK),mesh(new T.TubeGeometry(ec2,60,.055,8),GO));[ec2.v0,ec2.v3].forEach(v=>{const k=at(mesh(new T.OctahedronGeometry(.2),CH),v.x,v.y,.2);graph.add(k)});
+ // cinema camera
+ const lens=mesh(new T.CylinderGeometry(.5,.62,.8,40),GO);lens.rotation.x=Math.PI/2;lens.position.z=.75;const gl2=at(mesh(new T.CircleGeometry(.4,40),mat(0x3a4a78,.05)),0,0,1.16);
+ const rl=x=>{const c=mesh(new T.CylinderGeometry(.45,.45,.25,32),BK);c.rotation.x=Math.PI/2;c.position.set(x,1,0);return grp(c,at(mesh(new T.TorusGeometry(.45,.05,10,40),GO),x,1,.14))};
+ const camr=grp(box(1.9,1.2,.8,BK),lens,gl2,rl(-.45),rl(.5));
+ // play button
+ const tri=new T.Shape();tri.moveTo(-.35,-.55);tri.lineTo(.6,0);tri.lineTo(-.35,.55);tri.closePath();
+ const disc=mesh(new T.CylinderGeometry(1,1,.3,56),BK);disc.rotation.x=Math.PI/2;const play=grp(disc,mesh(new T.TorusGeometry(1,.09,16,64),GO),at(mesh(new T.ExtrudeGeometry(tri,{depth:.2,bevelThickness:.06,bevelSize:.06,bevelSegments:2}),GO),0,0,.12));
+ // [المجسم, x, y (نسبة من الشاشة), الحجم]
+ const L=[[tl,-.97,.55,.55],[pen,.97,.6,.55],[bez,-.97,-.25,.55],[giz,.97,-.12,.5],[graph,.97,-.72,.55],[keys,-.9,-.88,.45],[wheel,-.98,.18,.5],[clap,.92,.9,.45],[camr,.98,.28,.4],[play,-.92,.92,.4],[reel,-.98,-.68,.45]];
+ L.forEach(([o])=>sc.add(o));const d=new T.DirectionalLight(0xffe2a8,1.1);d.position.set(5,6,8);sc.add(d);
+ let hx,hy,k,mx=0,my=0;
+ const fit=()=>{r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();hy=Math.tan(35*Math.PI/360)*20;hx=hy*cam.aspect;k=innerWidth<700?.5:1};
+ addEventListener("resize",()=>{fit();still&&tick(0)});addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function tick(ms){const t=ms/1000;L.forEach(([o,x,y,z],i)=>{o.position.set(x*hx,y*hy+Math.sin(t*.7+i)*.35,-i%3);o.scale.setScalar(z*k);o.rotation.set(Math.sin(t*.4+i)*.25+.1,Math.sin(t*.55+i*1.7)*.8,Math.sin(t*.3+i*2)*.15)});
+  cam.position.x=mx*1.6;cam.position.y=-my*1.2;cam.lookAt(0,0,0);r.render(sc,cam);if(!still)requestAnimationFrame(tick)}
+ fit();tick(0)}
+scene3d();
 let lw=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-lw)>1){lw=innerWidth;size();still&&draw(0)}});
 </script>
