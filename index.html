@@ -235,6 +235,13 @@ body{background:transparent}
 #clients{background:rgba(247,243,234,.9)}
 #about,footer{background:rgba(11,10,13,.82)}
 .proj{background:rgba(14,13,16,.88)}
+/* services marquee: full viewport width, seamless loop (track is 2 identical halves, each half wider than any screen) */
+#marq{width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden}
+.mq{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.mq>div{display:flex;gap:12px;width:max-content;animation:m 120s linear infinite;will-change:transform}
+.mq.r>div{animation-direction:reverse}
+.mq .ph{flex:0 0 auto;width:220px;display:grid;place-items:center;text-align:center;padding-inline:16px;animation:none}
+@media(prefers-reduced-motion:reduce){.mq>div{animation:none}}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -313,7 +320,7 @@ function render(){X=T[L];document.documentElement.lang=L;document.body.dir=L=="a
  const tb=$("tag").querySelector("b");{const ws=tb.textContent.trim().split(" ");tb.innerHTML=`<i class="senior">${ws[0]}</i><i class="multi">${ws.slice(1).join(" ")}</i>`}fitTitle();$("bio").textContent=X.bio;
  ["marq","svc","projs","links"].forEach(i=>$(i).textContent="");
  const all=me.images.flat();
- for(const r of [0,1]){const m=el("div","mq"+(r?" r":"")),t=el("div");for(let k=0;k<2;k++)X.pj.forEach((p,i)=>t.append(ph(i+r,X.sv[(i+r*4)%X.sv.length][0],all[(i+r*4)%all.length])));m.append(t);$("marq").append(m)}
+ for(const r of [0,1]){const m=el("div","mq"+(r?" r":"")),t=el("div");for(let k=0;k<8;k++)X.pj.forEach((p,i)=>t.append(ph(i+r,X.sv[(i+r*4)%X.sv.length][0],all[(i+r*4)%all.length])));m.append(t);$("marq").append(m)}
  X.sv.forEach(([t,d],i)=>{const s=el("div","sv"),x=el("div");x.append(el("h3","",t),el("p","",d));s.append(el("b","","0"+(i+1)),x);$("svc").append(s)});
  X.pj.forEach(([t,d],i)=>{const c=el("article","proj"),h=ph(i,t,me.images[i][0]),a=el("a","btn",X.open);c.style.top=70+i*14+"px";h.style.aspectRatio="21/9";h.style.marginBlock="8px 16px";a.href=DRIVE;a.target="_blank";c.append(el("h3","",t),el("p","hint",d),h,a);$("projs").append(c)});
  $("kit").textContent="";[["Ae","After Effects"],["3D","After Effects 3D"],["Ps","Photoshop"],["Ai","Illustrator"],["Pr","Premiere Pro"],["Dr","DaVinci Resolve"],["Hf","Higgsfield"],["◆","Graph Editor"],["Cam","Camera"]].forEach(([m,n],i)=>{const k=el("div","k");const mk=el("b","",m);if(me.icons[m]){const im=el("img");im.src=me.icons[m];im.alt=n;im.style.width="76%";mk.textContent="";mk.append(im)}else if(SYM[m])mk.innerHTML=SYM[m].replaceAll("#f8e7b4","#1b1305");if(HUE[m]){mk.style.background=`linear-gradient(145deg,color-mix(in srgb,${HUE[m]} 80%,#fff),${HUE[m]} 55%,color-mix(in srgb,${HUE[m]} 65%,#000))`;mk.style.color=m=="◆"?"#111":"#fff";if(m=="Cam")mk.innerHTML=CAM.replaceAll("#f8e7b4","#fff")}if(me.icons[m])mk.className="logo";
