@@ -337,12 +337,12 @@ const CLIENTS=[["جامعة الملك خالد", "data:image/webp;base64,UklGRp
 {const grid=$("clgrid");const add=(n,src)=>{const f=el("figure");const im=el("img");im.src=src;im.alt=n;im.loading="lazy";f.title=n;f.append(im);grid.append(f)};const all=[...SY.filter(n=>LOGOS[n]).map(n=>[n,LOGOS[n]]),...CLIENTS];const first=["SHARK TANK","MILLION POUND MENU","وزارة الاتصالات","النهدي","MY CLINIC","BE CARE","وزارة العدل","يوكل"];first.forEach(n=>{const it=all.find(([x])=>x===n);if(it)add(it[0],it[1])});all.forEach(([n,src])=>{if(!first.includes(n))add(n,src)})}
 let PT=[],W,H;
 function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
- const n=SY.length;PT=SY.map((t,i)=>({x:(i%4+.2+Math.random()*.6)*W/4,y:i*115+60,s:13,v:1.25,t,p:i}))}
+ const dk=W>=1024,gap=dk?175:115;PT=SY.map((t,i)=>({x:(i%4+.2+Math.random()*.6)*W/4,y:i*gap+80,s:13,v:dk?.65:1.25,t,p:i}))}
 function draw(ms){g.clearRect(0,0,W,H);g.textAlign="center";g.textBaseline="middle";g.lineWidth=1;g.globalAlpha=1;
  g.strokeStyle="#d8b56a14";for(let x=(W/2)%90;x<W;x+=90){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
- PT.forEach(p=>{if(!still){p.y-=p.v;if(p.y<-60){p.y+=SY.length*115}}const big=true;g.globalAlpha=big?1:.5+.3*(1+Math.sin(ms/900+p.p))/2;const w=big?190:118,h=big?92:56,im=LOGOIMGS[p.t];p.x=Math.max(w/2+6,Math.min(W-w/2-6,p.x));
+ PT.forEach(p=>{if(!still){p.y-=p.v;if(p.y<-80){p.y+=SY.length*(W>=1024?175:115)}}const big=true;g.globalAlpha=big?1:.5+.3*(1+Math.sin(ms/900+p.p))/2;const dk=W>=1024,w=dk?280:190,h=dk?136:92,im=LOGOIMGS[p.t];p.x=Math.max(w/2+6,Math.min(W-w/2-6,p.x));
   g.fillStyle="#f5f5f0";g.strokeStyle="#d8b56a";g.beginPath();g.roundRect(p.x-w/2,p.y-h/2,w,h,10);g.fill();g.stroke();
-  if(im&&im.complete&&im.naturalWidth){const ins=big?34:21,sc=Math.min((w-ins)/im.naturalWidth,(h-ins*.8)/im.naturalHeight),iw=im.naturalWidth*sc,ih=im.naturalHeight*sc;g.drawImage(im,p.x-iw/2,p.y-ih/2,iw,ih)}
+  if(im&&im.complete&&im.naturalWidth){const ins=dk?50:34,sc=Math.min((w-ins)/im.naturalWidth,(h-ins*.8)/im.naturalHeight),iw=im.naturalWidth*sc,ih=im.naturalHeight*sc;g.drawImage(im,p.x-iw/2,p.y-ih/2,iw,ih)}
   else{g.font=`700 ${p.s+3}px Rubik,Arial,sans-serif`;g.fillStyle="#141116";g.fillText(p.t,p.x,p.y)}});g.globalAlpha=1;
  if(!still)requestAnimationFrame(draw)}
 size();draw(0);
@@ -389,7 +389,7 @@ function scene3d(){const T=window.THREE;if(!T)return;let r;try{r=new T.WebGLRend
  let hx,hy,k,mx=0,my=0;
  const fit=()=>{r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();hy=Math.tan(35*Math.PI/360)*20;hx=hy*cam.aspect;k=innerWidth<700?.68:1};
  addEventListener("resize",()=>{fit();still&&tick(0)});addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
- function tick(ms){const t=ms/1000,sp=150/innerHeight;L.forEach(([o,x,y,z],i)=>{const yy=((y+1.2-t*sp)%2.4+2.4)%2.4-1.2;o.position.set(x*hx,yy*hy+Math.sin(t*.7+i)*.2,-i%3);o.scale.setScalar(z*k);o.rotation.set(Math.sin(t*.4+i)*.25+.1,Math.sin(t*.55+i*1.7)*.8,Math.sin(t*.3+i*2)*.15)});
+ function tick(ms){const t=ms/1000,sp=150/innerHeight;L.forEach(([o,x,y,z],i)=>{const yy=((y+1.2+t*sp)%2.4+2.4)%2.4-1.2;o.position.set(x*hx,yy*hy+Math.sin(t*.7+i)*.2,-i%3);o.scale.setScalar(z*k);o.rotation.set(Math.sin(t*.4+i)*.25+.1,Math.sin(t*.55+i*1.7)*.8,Math.sin(t*.3+i*2)*.15)});
   cam.position.x=mx*1.6;cam.position.y=-my*1.2;cam.lookAt(0,0,0);r.render(sc,cam);if(!still)requestAnimationFrame(tick)}
  fit();tick(0)}
 scene3d();
