@@ -250,15 +250,16 @@ body{background:transparent}
 .mq .ph{flex:0 0 auto;width:220px;display:grid;place-items:center;text-align:center;padding-inline:16px;animation:none}
 @media(prefers-reduced-motion:reduce){.mq>div{animation:none}}
 
-/* mobile hero: same proportions/arrangement as the approved desktop hero, scaled to phone width */
+/* mobile hero: nothing cropped on phone; numbers centred above his head */
 @media(max-width:899px){
- header.hero.w{padding-inline:12px}
- html[lang=en] h1 [data-t=hi]{font-size:clamp(5.5rem,42vw,11rem)!important}
- html[lang=en] .ln .tx{font-size:clamp(3.4rem,19vw,6rem)!important}
- #name{width:min(94vw,560px)}
- #name .tc{margin-top:18px;font-size:1rem!important}
- .hero .stage{width:min(92vw,440px);margin-top:6px}
- #tag{margin-block:10px 18px}
+ header.hero.w{padding-inline:14px;overflow-x:clip}
+ html[lang=en] h1 [data-t=hi]{font-size:clamp(4.2rem,29vw,8rem)!important;max-width:92vw}
+ html[lang=en] .ln .tx{font-size:clamp(3rem,16.5vw,5.4rem)!important}
+ #name{width:min(92vw,560px)}
+ #name .tc{align-self:center;text-align:center;margin-top:14px;font-size:1rem!important}
+ .hero .stage{width:min(88vw,420px);margin-top:4px}
+ #tag{margin-block:10px 18px;max-width:94vw;margin-inline:auto}
+ html[lang=en] #tag b{transform:scale(.93);transform-origin:center}
 }
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
