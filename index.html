@@ -303,6 +303,20 @@ body{background:transparent}
  .stage::before{inset:-34% -20%!important;background:radial-gradient(ellipse 36% 40% at 50% 50%,color-mix(in srgb,var(--glow,#d8b56a) 40%,transparent) 0%,color-mix(in srgb,var(--glow,#d8b56a) 22%,transparent) 38%,color-mix(in srgb,var(--glow,#d8b56a) 8%,transparent) 58%,transparent 74%)!important;filter:blur(48px);-webkit-mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 28%,transparent 72%);mask-image:radial-gradient(ellipse 58% 58% at 50% 50%,#000 28%,transparent 72%)}
  #face{filter:grayscale(1) contrast(1.05) drop-shadow(0 0 56px color-mix(in srgb,var(--glow,#d8b56a) 30%,transparent)) drop-shadow(0 0 24px color-mix(in srgb,var(--glow,#d8b56a) 26%,transparent))!important}
 }
+
+/* project cards: image on top, text below at full card width */
+#projs{display:block}
+#work .worksec{margin:0 0 22px;overflow:hidden}
+#work .worklist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+#work .workrow{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0;padding:14px;min-width:0;height:100%;box-sizing:border-box}
+#work .workmedia{display:contents}
+#work .workthumb{order:1;flex:none;width:100%;height:auto;aspect-ratio:16/10;min-width:0}
+#work .worktx{order:2;flex:1 1 auto;width:100%;min-width:0}
+#work .worktx h4{font-size:1.12rem;line-height:1.35;overflow-wrap:break-word;word-break:normal;hyphens:auto}
+#work .worktx p{overflow-wrap:break-word}
+#work .workbtn{order:3;align-self:flex-start;margin-top:auto}
+@media(max-width:900px){#work .worklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#work .worklist{grid-template-columns:minmax(0,1fr)}#work .workthumb{aspect-ratio:16/9}}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav><div class="w"><b id="logo" dir="ltr"></b><div><a href="#about" data-t="about"></a><a href="#services" data-t="services"></a><a href="#work" data-t="work"></a><a href="#contact" data-t="contact"></a></div></div></nav>
