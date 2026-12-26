@@ -292,6 +292,8 @@ body{background:transparent}
 .hero .row .btn.f{background:var(--gold)!important}
 #cvdl{position:relative;z-index:31;background:#141216!important;border:1.5px solid #d8b56a;color:#f4ecd8;font-weight:700;box-shadow:0 8px 24px #000d,0 0 0 3px #07070a}
 .tool{cursor:pointer;touch-action:manipulation}
+/* v89: feathered portrait edges (top/left/right) so the cutout does not look cropped */
+#face{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 80%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 80%,transparent 99%);mask-composite:intersect}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav><div class="w"><b id="logo" dir="ltr"></b><div><a href="#about" data-t="about"></a><a href="#services" data-t="services"></a><a href="#work" data-t="work"></a><a href="#contact" data-t="contact"></a></div></div></nav>
