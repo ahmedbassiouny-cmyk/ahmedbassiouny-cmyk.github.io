@@ -281,6 +281,17 @@ body{background:transparent}
 #work .workrow:hover{border-color:rgba(255,243,196,.62);background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 55%,rgba(216,181,106,.08))}
 #work .workthumb{border:1px solid rgba(255,243,196,.45);box-shadow:0 8px 18px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.25)}
 @media(max-width:640px){#work .worksec{padding:18px 14px 8px;border-radius:22px;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}#work .workrow{padding:12px 10px}}
+
+/* v88: icon click glow + CV button above floating logos */
+@property --glow{syntax:'<color>';inherits:true;initial-value:#d8b56a}
+:root{transition:--glow .45s ease}
+.stage::before{background:radial-gradient(ellipse 40% 44% at 50% 50%,color-mix(in srgb,var(--glow,#d8b56a) 62%,transparent) 0%,color-mix(in srgb,var(--glow,#d8b56a) 34%,transparent) 42%,color-mix(in srgb,var(--glow,#d8b56a) 12%,transparent) 68%,transparent 88%)!important;filter:blur(24px)}
+#face{filter:grayscale(1) contrast(1.05) drop-shadow(0 0 26px color-mix(in srgb,var(--glow,#d8b56a) 75%,transparent)) drop-shadow(0 0 10px var(--glow,#d8b56a))!important}
+.hero .row{position:relative;z-index:30}
+.hero .row .btn{background:#0d0c10f2;box-shadow:0 8px 22px #000c}
+.hero .row .btn.f{background:var(--gold)!important}
+#cvdl{position:relative;z-index:31;background:#141216!important;border:1.5px solid #d8b56a;color:#f4ecd8;font-weight:700;box-shadow:0 8px 24px #000d,0 0 0 3px #07070a}
+.tool{cursor:pointer;touch-action:manipulation}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav><div class="w"><b id="logo" dir="ltr"></b><div><a href="#about" data-t="about"></a><a href="#services" data-t="services"></a><a href="#work" data-t="work"></a><a href="#contact" data-t="contact"></a></div></div></nav>
@@ -425,7 +436,7 @@ addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
 ["Ae","Pr","Ps","Hf","Dr","Ai"].map(n=>[HUE[n]||"#111","0%","0%",n,HUE[n]||{Hf:"#d1fe17",Dr:"#59a8ff"}[n]]).forEach(([bg,l,top,n,c],i)=>{const b=el("div","tool");b.tabIndex=0;b.setAttribute("role","button");
  for(let z=14;z>0;z--){const sl=el("i","sl");sl.style.transform=`translateZ(${-z}px)`;sl.style.filter=`brightness(${1.15-z*.045})`;b.append(sl)}
  const face_=el("span","fc");if(me.icons[n]){const im=el("img");im.src=me.icons[n];im.alt=n;face_.append(im)}else if(SYM[n])face_.innerHTML=SYM[n];else face_.textContent=n;b.append(face_,el("i","sh"));b.style.setProperty("--c",c);
- b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}};b.style.cssText=`--c:${c};background-color:${bg};--e:color-mix(in srgb,${c} 60%,#000);left:${l};top:${top};animation-delay:-${i}s`;b.setAttribute("aria-label","غيّر لون الإضاءة");b.onclick=()=>{document.documentElement.style.setProperty("--glow",c);const n=parseInt(c.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,bl=(n&255)/255,mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);let h=0;if(mx>mn){const d=mx-mn;h=mx===r?((g-bl)/d+(g<bl?6:0)):mx===g?(bl-r)/d+2:(r-g)/d+4;h*=60}face.style.filter=`grayscale(1) sepia(1) hue-rotate(${h-40}deg) saturate(2.4) contrast(1.05) drop-shadow(0 0 26px ${c})`;say(X.nice)};stage.append(b)});
+ b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();glowIt()}};b.style.cssText=`--c:${c};background-color:${bg};--e:color-mix(in srgb,${c} 60%,#000);left:${l};top:${top};animation-delay:-${i}s`;b.setAttribute("aria-label","غيّر لون الإضاءة");const glowIt=()=>{document.documentElement.style.setProperty("--glow",c);const n=parseInt(c.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,bl=(n&255)/255,mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);let h=0;if(mx>mn){const d=mx-mn;h=mx===r?((g-bl)/d+(g<bl?6:0)):mx===g?(bl-r)/d+2:(r-g)/d+4;h*=60}face.style.filter="";say(X.nice)};b.onpointerdown=e=>{e.preventDefault();glowIt()};stage.append(b)});
 const usePhoto=src=>{const i=el("img");i.id="face";i.src=src;i.alt=X.name;i.draggable=false;i.addEventListener("pointerdown",grab);face.replaceWith(i);face=i};
 if(me.photo)usePhoto(me.photo);
 // أيقونات بتلف حوالين الوش
