@@ -292,8 +292,10 @@ body{background:transparent}
 .hero .row .btn.f{background:var(--gold)!important}
 #cvdl{position:relative;z-index:31;background:#141216!important;border:1.5px solid #d8b56a;color:#f4ecd8;font-weight:700;box-shadow:0 8px 24px #000d,0 0 0 3px #07070a}
 .tool{cursor:pointer;touch-action:manipulation}
-/* v89: feathered portrait edges (top/left/right) so the cutout does not look cropped */
-#face{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 80%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 80%,transparent 99%);mask-composite:intersect}
+/* v89: feathered glow edges (top/left/right) - glow fades out, portrait untouched */
+.stage{overflow:visible}
+.stage::before{inset:-48% -58%!important;background:radial-gradient(ellipse 34% 38% at 50% 50%,color-mix(in srgb,var(--glow,#d8b56a) 52%,transparent) 0%,color-mix(in srgb,var(--glow,#d8b56a) 30%,transparent) 34%,color-mix(in srgb,var(--glow,#d8b56a) 14%,transparent) 52%,color-mix(in srgb,var(--glow,#d8b56a) 5%,transparent) 66%,transparent 78%)!important;filter:blur(52px);-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 42%,transparent 78%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 42%,transparent 78%)}
+#face{filter:grayscale(1) contrast(1.05) drop-shadow(0 0 42px color-mix(in srgb,var(--glow,#d8b56a) 45%,transparent)) drop-shadow(0 0 18px color-mix(in srgb,var(--glow,#d8b56a) 55%,transparent))!important}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav><div class="w"><b id="logo" dir="ltr"></b><div><a href="#about" data-t="about"></a><a href="#services" data-t="services"></a><a href="#work" data-t="work"></a><a href="#contact" data-t="contact"></a></div></div></nav>
