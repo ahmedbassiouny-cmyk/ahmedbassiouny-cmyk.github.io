@@ -27,7 +27,7 @@ html[lang=en] h1 [data-t=hi]{margin-bottom:-.28em!important}html[lang=en] h1 em{
  #face{filter:grayscale(1) contrast(1.05) drop-shadow(0 0 80px color-mix(in srgb,var(--glow,#d8b56a) 18%,transparent)) drop-shadow(0 0 42px color-mix(in srgb,var(--glow,#d8b56a) 11%,transparent))!important}
 }
 /* v105: Sherif Abd Al-Karim logo added to Clients */ /* v104: Shapan logo added to Clients */ /* v106: OptimalPass logo replaced with logo from end of his video */
-/* v121: white client-logo cards pass behind his photo (photo opaque; only bottom edge fades) */ /* v120: Blender logo added to orbiting hero icons; click changes glow to Blender orange */ /* v119: Call button shows 01551537112 */ /* v118: Motion portfolio button removed from Contact */ /* v117: Million Pound Menu — AI replaces 3D Shampoo in 3D Product Animation */ /* v116: Pure XS replaces 3D Cube in 3D Product Animation */
+/* v122: clear filled call icon beside phone number in Contact */ /* v121: white client-logo cards pass behind his photo (photo opaque; only bottom edge fades) */ /* v120: Blender logo added to orbiting hero icons; click changes glow to Blender orange */ /* v119: Call button shows 01551537112 */ /* v118: Motion portfolio button removed from Contact */ /* v117: Million Pound Menu — AI replaces 3D Shampoo in 3D Product Animation */ /* v116: Pure XS replaces 3D Cube in 3D Product Animation */
 /* v115: TaxiF entry un-nested from SHERIF entry so it renders last in Clients */
 /* v113: TaxiF logo cropped tight + eager so it is visible last in Clients and marquee */
 /* v112: TaxiF logo added to Clients */
@@ -460,7 +460,7 @@ const sym=d=>`<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke
 // رموز مؤقتة لحد ما تضيف ملفات اللوجو في me.icons
 const SYM={Cam:CAM,Hf:sym('<path d="M10 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 15l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/>'),Dr:sym('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>')};
 const P='M6.6 4h2.6l1.4 4-2 1.4a11 11 0 0 0 6 6l1.4-2 4 1.400v2.600a2 2 0 0 1-2.200 2A16 16 0 0 1 4.600 6.200 2 2 0 0 1 6.600 4z';
-const TEL=svg(`<path d="${P}"/>`),WA=svg(`<path d="M3 21l1.600-4.600A9 9 0 1 1 7.800 19.500z"/><path d="${P}" transform="translate(6 6) scale(.5)"/>`);
+const TEL=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="vertical-align:-7px;margin-right:10px;filter:none"><circle cx="12" cy="12" r="11" style="fill:#d8b56a;stroke:#f1d692;stroke-width:1"/><path d="${P}" transform="translate(4.6 4.6) scale(.62)" style="fill:#141216;stroke:none"/></svg>`,WA=svg(`<path d="M3 21l1.600-4.600A9 9 0 1 1 7.800 19.500z"/><path d="${P}" transform="translate(6 6) scale(.5)"/>`);
 $("logo").textContent="";
 const NC=[["#d8b56a","#5a4018"]];
 function buildName(n){const box=$("name");box.textContent="";
@@ -492,7 +492,7 @@ $("kit").textContent="";[["Ae","After Effects"],["Pr","Premiere Pro"],["Ps","Pho
  {const ml=el(me.email?"a":"span","btn");ml.dir="ltr";ml.style.userSelect="text";
   ml.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>';
   ml.append("Email");if(me.email){ml.href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(me.email);ml.target="_blank";ml.rel="noopener"}$("links").append(ml)}
- me.links.forEach(([n,u])=>{const a=el("a","btn",n=="cv"?"Download CV (PDF)":(X[n]||n));if(n=="cv"){a.href=$("cvdl").href;a.download="Ahmed-Bassiouny-CV.pdf"}else a.href=u;if(u.startsWith("http"))a.target="_blank";const ic=n=="WhatsApp"?WA:u.startsWith("tel:")?TEL:"";if(ic){a.insertAdjacentHTML("afterbegin",ic);a.dir="ltr";a.style.userSelect="text"}$("links").append(a)});}
+ me.links.forEach(([n,u])=>{const a=el("a","btn",n=="cv"?"Download CV (PDF)":(X[n]||n));if(n=="cv"){a.href=$("cvdl").href;a.download="Ahmed-Bassiouny-CV.pdf"}else a.href=u;if(u.startsWith("http"))a.target="_blank";if(u.startsWith("tel:"))a.setAttribute("aria-label","Call "+n);const ic=n=="WhatsApp"?WA:u.startsWith("tel:")?TEL:"";if(ic){a.insertAdjacentHTML("afterbegin",ic);a.dir="ltr";a.style.userSelect="text"}$("links").append(a)});}
 render();
 // ===== التفاعل =====
 let face=$("face");const stage=$("stage");let drag=null,t;
