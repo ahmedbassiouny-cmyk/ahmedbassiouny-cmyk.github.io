@@ -27,13 +27,18 @@ html[lang=en] h1 [data-t=hi]{margin-bottom:-.28em!important}html[lang=en] h1 em{
  #face{filter:grayscale(1) contrast(1.05) drop-shadow(0 0 80px color-mix(in srgb,var(--glow,#d8b56a) 18%,transparent)) drop-shadow(0 0 42px color-mix(in srgb,var(--glow,#d8b56a) 11%,transparent))!important}
 }
 /* v105: Sherif Abd Al-Karim logo added to Clients */ /* v104: Shapan logo added to Clients */ /* v106: OptimalPass logo replaced with logo from end of his video */
-/* v120: Blender logo added to orbiting hero icons; click changes glow to Blender orange */ /* v119: Call button shows 01551537112 */ /* v118: Motion portfolio button removed from Contact */ /* v117: Million Pound Menu — AI replaces 3D Shampoo in 3D Product Animation */ /* v116: Pure XS replaces 3D Cube in 3D Product Animation */
+/* v121: white client-logo cards pass behind his photo (photo opaque; only bottom edge fades) */ /* v120: Blender logo added to orbiting hero icons; click changes glow to Blender orange */ /* v119: Call button shows 01551537112 */ /* v118: Motion portfolio button removed from Contact */ /* v117: Million Pound Menu — AI replaces 3D Shampoo in 3D Product Animation */ /* v116: Pure XS replaces 3D Cube in 3D Product Animation */
 /* v115: TaxiF entry un-nested from SHERIF entry so it renders last in Clients */
 /* v113: TaxiF logo cropped tight + eager so it is visible last in Clients and marquee */
 /* v112: TaxiF logo added to Clients */
 /* v111: Social Media Animation projects replaced */
 /* v110: 3D U1Plus first in 3D Product Animation */
 /* v109: Video Editing projects replaced */
+/* v121: floating white client cards behind the portrait */
+#sky{z-index:-1!important}
+header.hero{position:relative;z-index:1}
+.hero .stage{position:relative;z-index:2}
+#face{position:relative;z-index:2;-webkit-mask-image:linear-gradient(180deg,#000 0 97%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-image:linear-gradient(180deg,#000 0 97%,transparent 100%)!important;mask-composite:add!important}
 </style>
 <title>Ahmed Bassiouny — Senior Multimedia Designer</title>
 <meta name="description" content="Ahmed Bassiouny — Senior Motion Graphic Designer and instructor based in Alexandria / Cairo. Motion graphics ads, social media animation, 3D product animation and video editing for brands including Shark Tank, Million Pound Menu, Al Nahdi, TEXAS and RUSH BRUSH.">
